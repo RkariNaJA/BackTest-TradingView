@@ -14,6 +14,8 @@ For anyone who wants to know whether an RSI rule would actually have made money 
 trusting it. It runs on your own PC, needs no TradingView account, and places no orders: it only
 reads historical candles and simulates trades.
 
+<img src="docs/images/backtest.png" alt="RSI levels backtest on BINANCE:BTCUSDT 4h: candles with Buy and Sell markers, RSI panel with 30/70 levels, results panel and trade list" width="900">
+
 ```
 coin + timeframe → TradingView candles → RSI rule → simulated trades → chart markers + profit / win rate
 ```
@@ -41,14 +43,23 @@ and guess how those trades would have gone. That gets three things wrong that th
 | **Results** | Net profit, win rate, trade count, max drawdown, and a clickable trade list that jumps the chart to each trade |
 | **Drawing tools** | Horizontal line, trend line, zone box: select, drag, delete. Zones below price turn green (support), above turn red (resistance). Saved per coin in your browser, never used by the backtest |
 
-Sample output, `BINANCE:BTCUSDT`, 4h, 2 years, RSI(14) 30/70, run on 26 Oct 2026:
+Sample output, `BINANCE:BTCUSDT`, 4h, 2 years, RSI(14) 30/70, run on 3 Dec 2026 (the picture above):
 
 | Net profit | Win rate | Trades | Max drawdown |
 |---|---|---|---|
-| −16.6% | 66.7% | 18 | −45.8% |
+| −37.9% | 66.7% | 18 | −56.1% |
 
 A high win rate with a net loss: a few large losing trades outweighed many small wins. Spotting that
 is the reason the tool exists. Past results say nothing about future returns.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/images/symbol-search.png" alt="Symbol search listing BTCUSDT on Binance, OKX, Bybit, KuCoin, Coinbase and more" width="440"><br><sub><b>Symbol search</b>: type a coin, pick the exchange</sub></td>
+    <td><img src="docs/images/divergence.png" alt="RSI divergence strategy with EMA 200 line, Short and Cover markers" width="440"><br><sub><b>Divergence strategy</b>: EMA 200 filter, long and short</sub></td>
+  </tr>
+</table>
 
 ## Running it
 

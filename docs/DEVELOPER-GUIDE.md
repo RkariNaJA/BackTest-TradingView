@@ -202,7 +202,8 @@ The server only listens on `127.0.0.1` and has no authentication. Static files a
 backtest-web/
 ├── README.md                 project landing page
 ├── docs/
-│   └── DEVELOPER-GUIDE.md    this guide
+│   ├── DEVELOPER-GUIDE.md    this guide
+│   └── images/               README screenshots
 ├── package.json              start / test scripts, links ../Tradingview-API
 ├── src/
 │   ├── server.js             HTTP server, validation, candle cache, symbol search
@@ -235,6 +236,7 @@ backtest-web/
 
 - **Unreleased** (3 Dec 2026): symbol search with suggestions across exchanges (`/api/search`,
   `public/symbol-search.js`). Fix: a slower earlier backtest could replace a newer one, and the symbol
-  box overwrote text typed while a backtest was loading.
+  box overwrote text typed while a backtest was loading. README: main screenshot plus symbol search
+  and divergence screenshots (`docs/images/`), and a refreshed sample output.
 - **1.0.0** (26 Oct 2026): first version. Includes the RSI levels and divergence strategies, synced
   price and RSI charts, the results panel and trade list, and drawing tools saved per coin.
