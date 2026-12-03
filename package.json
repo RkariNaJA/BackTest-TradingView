@@ -1,0 +1,17 @@
+{
+  "name": "rsi-backtest-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TradingView-style RSI backtester for crypto, built on the local TradingView-API clone.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@mathieuc/tradingview": "file:../Tradingview-API"
+  }
+}

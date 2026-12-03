@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSI Backtester</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="tools" id="tools">
+      <button class="tool on" data-tool="cursor" title="Cursor: select, move, delete (Del)">✛</button>
+      <button class="tool" data-tool="hline" title="Horizontal line">―</button>
+      <button class="tool" data-tool="trend" title="Trend line (click two points)">⟋</button>
+      <button class="tool" data-tool="box" title="Zone box (click two corners)">▭</button>
+      <button class="tool" id="clear-drawings" title="Delete all drawings on this coin">🗑</button>
+    </nav>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="symbol-search">
+          <input id="symbol" class="symbol" value="BINANCE:BTCUSDT" spellcheck="false" autocomplete="off"
+            placeholder="Search, e.g. BTCUSDT" title="Type a coin (BTC, ETHUSDT, OKX:SOL…) and pick a market"
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="symbol-list">
+          <ul id="symbol-list" class="symbol-list" role="listbox" hidden></ul>
+        </div>
+        <div class="seg" id="timeframes">
+          <button data-tf="60">1h</button>
+          <button data-tf="240" class="on">4h</button>
+          <button data-tf="D">1D</button>
+        </div>
+        <div class="legend" id="legend"></div>
+      </header>
+      <div class="charts">
+        <div id="price-chart" class="pane price-pane"></div>
+        <div id="rsi-chart" class="pane rsi-pane"></div>
+        <div id="loading" class="loading" hidden>Loading candles from TradingView…</div>
+      </div>
+    </main>
+
+    <aside class="side">
+      <div class="field">
+        <div class="k">Strategy</div>
+        <div class="seg" id="strategy">
+          <button data-strategy="levels" class="on">RSI levels</button>
+          <button data-strategy="divergence">Divergence</button>
+        </div>
+      </div>
+      <div class="row">
+        <label class="field"><span class="k">RSI length</span><input id="rsi-length" type="number" min="2" max="100" value="14"></label>
+        <label class="field levels-only"><span class="k">Buy below</span><input id="buy-level" type="number" min="1" max="99" value="30"></label>
+        <label class="field levels-only"><span class="k">Sell above</span><input id="sell-level" type="number" min="1" max="99" value="70"></label>
+      </div>
+      <p class="hint" id="strategy-hint"></p>
+      <label class="field"><span class="k">Period</span>
+        <select id="period">
+          <option value="0.5">6 months</option>
+          <option value="1">1 year</option>
+          <option value="2" selected>2 years</option>
+        </select>
+      </label>
+      <button id="run" class="run">▶ Run backtest</button>
+      <p class="error" id="error" hidden></p>
+
+      <div class="stats">
+        <div><div class="k">Net profit</div><div class="v" id="stat-profit">–</div></div>
+        <div><div class="k">Win rate</div><div class="v" id="stat-winrate">–</div></div>
+        <div><div class="k">Trades</div><div class="v" id="stat-trades">–</div></div>
+        <div><div class="k">Max drawdown</div><div class="v" id="stat-dd">–</div></div>
+      </div>
+      <p class="hint" id="range"></p>
+
+      <div class="k">Trades <span class="hint">(click to jump)</span></div>
+      <div class="trades-wrap"><table class="trades" id="trades"></table></div>
+    </aside>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
